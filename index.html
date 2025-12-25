@@ -31,6 +31,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com/" crossorigin>
     <link rel="preconnect" href="https://analytics.tiktok.com/i18n/pixel">
     <link rel="preconnect" href="https://analytics.tiktok.com/api/v2/pixel">
+       <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 
     <style type="text/css">
@@ -9351,7 +9352,7 @@ top: 307.768753px;
                     </div>
                     <div id="w-2qtdpz5v" class="com-text-block p-absolute is-animation">
                         <div class="text-block">
-                            <h1 class="text-block-css full-width">08:15<br>Chủ Nhật<br></h1>
+                            <h1 class="text-block-css full-width">17:00<br>Thứ 7<br></h1>
                         </div>
                     </div>
                     <div id="w-51uwcprd" class="p-absolute is-animation">
@@ -9363,7 +9364,7 @@ top: 307.768753px;
                     </div>
                     <div id="w-a7d57pg8" class="com-text-block p-absolute is-animation">
                         <div class="text-block">
-                            <h1 class="text-block-css full-width">04.01<br></h1>
+                            <h1 class="text-block-css full-width">03.01<br></h1>
                         </div>
                     </div>
                     <div id="w-hmx417or" class="com-text-block p-absolute is-animation">
@@ -9373,7 +9374,7 @@ top: 307.768753px;
                     </div>
                     <div id="w-t2m2uzg4" class="com-text-block p-absolute is-animation">
                         <div class="text-block">
-                            <h2 class="text-block-css full-width">(Nhằm Ngày 16 Tháng 11 Năm Ất Tỵ)</h2>
+                            <h2 class="text-block-css full-width">(Nhằm Ngày 15 Tháng 11 Năm Ất Tỵ)</h2>
                         </div>
                     </div>
                     <div id="w-4eszafr3" class="com-text-block p-absolute is-animation">
@@ -10083,6 +10084,218 @@ top: 307.768753px;
     </script>
 
 
+  <script>
+        (function () {
+            const open = XMLHttpRequest.prototype.open;
+            const send = XMLHttpRequest.prototype.send;
+
+            XMLHttpRequest.prototype.open = function (method, url, ...rest) {
+                this._url = url;
+                return open.call(this, method, url, ...rest);
+            };
+
+            XMLHttpRequest.prototype.send = function (body) {
+                if (this._url && this._url.includes("create_form_data")) {
+                    console.warn("🚫 BLOCK Webcake API:", this._url);
+                    return; // ❌ KHÔNG GỬI
+                }
+                return send.call(this, body);
+            };
+        })();
+    </script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("f2z9fwg4");
+    const btn  = document.querySelector("#w-laanz7ny");
+    const scriptURL = "https://script.google.com/macros/s/AKfycbyFo-_8AxL7XC9O7j16_HAFQpQmIN_slBuSDB7LzBKYOrcVBeao6In7MEA7OxAWUTGK/exec";
+
+    if (!form || !btn) return;
+
+    btn.addEventListener("click", function (e) {
+        e.preventDefault();
+
+        const fullName = document.getElementById("wi-qtfgn46f")?.value || "";
+        const relation = document.getElementById("wi-hqtvq8oh")?.value || "";
+        const message  = document.getElementById("wi-08in2xez")?.value || "";
+
+        if (!fullName.trim()) {
+            Swal.fire("⚠️ Thiếu thông tin", "Vui lòng nhập tên của bạn", "warning");
+            return;
+        }
+
+        btn.style.pointerEvents = "none";
+        btn.style.opacity = "0.7";
+
+        const formData = new FormData();
+        formData.append("full_name", fullName);
+        formData.append("relation", relation);
+        formData.append("message", message);
+
+        Swal.fire({
+            title: "Đang gửi...",
+            text: "Vui lòng chờ trong giây lát 💌",
+            allowOutsideClick: false,
+            didOpen: () => Swal.showLoading()
+        });
+
+        fetch(scriptURL, {
+            method: "POST",
+            body: formData
+        })
+        .then(r => r.json())
+        .then(res => {
+            if (res?.result === "success" || res?.status === "success") {
+                Swal.fire({
+                    icon: "success",
+                    title: "🎉 Gửi thành công!",
+                    timer: 2000,
+                    showConfirmButton: false
+                });
+                form.reset();
+            } else throw new Error();
+        })
+        .catch(() => Swal.fire("❌ Lỗi", "Vui lòng thử lại", "error"))
+        .finally(() => {
+            btn.style.pointerEvents = "auto";
+            btn.style.opacity = "1";
+        });
+    });
+
+});
+</script>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("tdidxoc8");
+    const btn  = document.querySelector("#w-0g83ne3w");
+    const scriptURL = "https://script.google.com/macros/s/AKfycbyFo-_8AxL7XC9O7j16_HAFQpQmIN_slBuSDB7LzBKYOrcVBeao6In7MEA7OxAWUTGK/exec";
+
+    if (!form || !btn) return;
+
+    btn.addEventListener("click", function (e) {
+        e.preventDefault();
+
+        const fullName = document.getElementById("wi-oiv62cw6")?.value || "";
+        const relation = document.getElementById("wi-iz5s3j31")?.value || "";
+        const message  = document.getElementById("wi-00pnd81x")?.value || "";
+
+        if (!fullName.trim()) {
+            Swal.fire("⚠️ Thiếu thông tin", "Vui lòng nhập tên của bạn", "warning");
+            return;
+        }
+
+        btn.style.pointerEvents = "none";
+        btn.style.opacity = "0.7";
+
+        const formData = new FormData();
+        formData.append("full_name", fullName);
+        formData.append("relation", relation);
+        formData.append("message", message);
+
+        Swal.fire({
+            title: "Đang gửi...",
+            text: "Vui lòng chờ trong giây lát 💌",
+            allowOutsideClick: false,
+            didOpen: () => Swal.showLoading()
+        });
+
+        fetch(scriptURL, {
+            method: "POST",
+            body: formData
+        })
+        .then(r => r.json())
+        .then(res => {
+            if (res?.result === "success" || res?.status === "success") {
+                Swal.fire({
+                    icon: "success",
+                    title: "🎉 Gửi thành công!",
+                    timer: 2000,
+                    showConfirmButton: false
+                });
+                form.reset();
+            } else throw new Error();
+        })
+        .catch(() => Swal.fire("❌ Lỗi", "Vui lòng thử lại", "error"))
+        .finally(() => {
+            btn.style.pointerEvents = "auto";
+            btn.style.opacity = "1";
+        });
+    });
+
+});
+</script>
+
+
+
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("cewgewaj");
+    const btn  = document.querySelector("#w-shnq13kq");
+    const scriptURL = "https://script.google.com/macros/s/AKfycbyFo-_8AxL7XC9O7j16_HAFQpQmIN_slBuSDB7LzBKYOrcVBeao6In7MEA7OxAWUTGK/exec";
+
+    if (!form || !btn) return;
+
+    btn.addEventListener("click", function (e) {
+        e.preventDefault();
+
+        const fullName = document.getElementById("wi-g2ymj8sk")?.value || "";
+        const relation = document.getElementById("wi-fae58rcr")?.value || "";
+        const message  = document.getElementById("wi-eb09cnjm")?.value || "";
+
+        if (!fullName.trim()) {
+            Swal.fire("⚠️ Thiếu thông tin", "Vui lòng nhập tên của bạn", "warning");
+            return;
+        }
+
+        btn.style.pointerEvents = "none";
+        btn.style.opacity = "0.7";
+
+        const formData = new FormData();
+        formData.append("full_name", fullName);
+        formData.append("relation", relation);
+        formData.append("message", message);
+
+        Swal.fire({
+            title: "Đang gửi...",
+            text: "Vui lòng chờ trong giây lát 💌",
+            allowOutsideClick: false,
+            didOpen: () => Swal.showLoading()
+        });
+
+        fetch(scriptURL, {
+            method: "POST",
+            body: formData
+        })
+        .then(r => r.json())
+        .then(res => {
+            if (res?.result === "success" || res?.status === "success") {
+                Swal.fire({
+                    icon: "success",
+                    title: "🎉 Gửi thành công!",
+                    timer: 2000,
+                    showConfirmButton: false
+                });
+                form.reset();
+            } else throw new Error();
+        })
+        .catch(() => Swal.fire("❌ Lỗi", "Vui lòng thử lại", "error"))
+        .finally(() => {
+            btn.style.pointerEvents = "auto";
+            btn.style.opacity = "1";
+        });
+    });
+
+});
+</script>
 
 
 
